@@ -147,3 +147,19 @@ footer { padding: 24px max(5vw, 18px); color: var(--muted); font-size: 14px; tex
   html { scroll-behavior: auto; }
   .icon { transition: none; }
 }
+
+/* ---------- Academic profile links ---------- */
+.profiles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.profiles a {
+  padding: 6px 14px; border-radius: 999px; font-size: 14px;
+  color: #fff; text-decoration: none;
+  border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06);
+}
+.profiles a:hover { background: rgba(255,255,255,.16); }
+.contact h3 { color: #fff; margin-top: 40px; }
+.scholar { background: #4285f4; }
+.rmap { background: #2b7a4b; }
+.jglobal { background: #1d4f91; }
+.orcid { background: #a6ce39; }
+.miu { background: var(--teal-2); border: 1px solid rgba(255,255,255,.3); }
+@media (max-width: 760px) { .profiles { justify-content: center; } }
