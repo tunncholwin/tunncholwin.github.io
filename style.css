@@ -1,4 +1,53 @@
-body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-header { border-bottom: 2px solid #2a5d9f; margin-bottom: 20px; }
-h2 { color: #2a5d9f; }
+/* Page layout and text */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  line-height: 1.6;
+  color: #222;
+}
+
+/* Top menu: stays at the top while scrolling */
+nav {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.95rem;
+}
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+/* Name and contact block */
+header {
+  border-bottom: 2px solid #2a5d9f;
+  margin: 24px 0 20px;
+  padding-bottom: 8px;
+}
+header h1 { margin-bottom: 4px; }
+header p { margin: 4px 0; }
+
+/* Section titles */
+h2 { color: #2a5d9f; margin-top: 36px; }
+h3 { color: #444; font-size: 1.05rem; margin-bottom: 4px; }
+
+/* Lists: a bit of space between items */
+li { margin-bottom: 8px; }
+
+/* Links */
 a { color: #2a5d9f; }
+
+/* Jumping to a section leaves room for the sticky menu */
+section { scroll-margin-top: 60px; }
+
+footer {
+  margin-top: 40px;
+  border-top: 1px solid #ddd;
+  color: #777;
+  font-size: 0.9rem;
+}
