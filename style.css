@@ -210,3 +210,8 @@ footer { padding: 24px max(5vw, 18px); color: var(--muted); font-size: 14px; tex
   .rise { opacity: 1; transform: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------- Grants ---------- */
+.grant b { display: block; font-size: 19px; line-height: 1.35; margin: 4px 0 6px; }
+.grant p { margin: 6px 0 0; }
+.grant:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15,27,45,.12); border-color: var(--accent); }
