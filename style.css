@@ -1,17 +1,18 @@
 /*
   VOICE: calm, formal, an academic faculty page
-  IDEA: a printed CV with a heartbeat trace running through it (your fetal heart rate research)
-  PICTURE: your photo in a white ring on a deep teal band, with a coral heartbeat line
-  COLOUR and TYPE: deep teal, white, coral accent; Source Serif 4 for titles, Inter for text
+  IDEA: a data network: points and links, like a graph or a neural network
+  PICTURE: your photo in a slowly turning ring over a moving network of points
+  COLOUR and TYPE: deep midnight blue, white, sky blue accent; Source Serif 4 for titles, Inter for text
   LAYOUT: full-width bands, two columns on a computer, one column on a phone
 */
 
 /* ---------- Colours (change these to restyle the whole site) ---------- */
 :root {
   color-scheme: light dark;
-  --teal: #0e3b47;        /* deep teal for the top and contact bands */
-  --teal-2: #155566;
-  --coral: #e8603c;       /* accent colour */
+  --deep: #0f1b2d;        /* deep midnight blue for the top and contact bands */
+  --deep-2: #1d3557;
+  --accent: light-dark(#1f6fb8, #6cb4f0);   /* accent colour for dates and highlights */
+  --glow: #6cb4f0;        /* accent on the dark bands */
   --bg: light-dark(#ffffff, #0c1417);
   --soft: light-dark(#f3f6f7, #121d21);
   --ink: light-dark(#1c2529, #e6eef0);
@@ -54,20 +55,20 @@ h3 { font-size: 20px; margin: 32px 0 12px; }
 .menu a:hover { background: var(--soft); color: var(--ink); }
 
 /* ---------- Top band with photo ---------- */
-.hero { position: relative; background: var(--teal); color: #fff; overflow: hidden; padding-bottom: clamp(70px, 9vw, 120px); }
+.hero { position: relative; background: var(--deep); color: #fff; overflow: hidden; padding-top: clamp(56px, 8vw, 110px); padding-bottom: clamp(56px, 8vw, 110px); }
 .hero .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; position: relative; z-index: 1; }
 .photo {
   width: clamp(160px, 22vw, 240px); aspect-ratio: 1; border-radius: 50%;
   border: 6px solid #fff; box-shadow: 0 18px 40px rgba(0,0,0,.35);
-  background: linear-gradient(145deg, var(--teal-2), #0a2a33);
+  background: linear-gradient(145deg, var(--deep-2), #0b1422);
   position: relative; overflow: hidden;
   display: grid; place-items: center;
   font: 600 clamp(40px, 6vw, 64px) "Source Serif 4", Georgia, serif; color: #fff;
 }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero h1 { font-size: clamp(40px, 7vw, 68px); margin: 0 0 12px; letter-spacing: -0.01em; }
-.hero .role { font-size: clamp(18px, 2.2vw, 22px); margin: 0; color: #d7e9ee; }
-.hero .from { margin: 10px 0 0; color: #a9c9d2; }
+.hero .role { font-size: clamp(18px, 2.2vw, 22px); margin: 0; color: #d6e2f0; }
+.hero .from { margin: 10px 0 0; color: #9fb3c8; }
 .icons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .icon {
   width: 46px; height: 46px; border-radius: 50%;
@@ -77,10 +78,9 @@ h3 { font-size: 20px; margin: 32px 0 12px; }
 }
 .icon:hover { transform: translateY(-2px); }
 .icon svg { width: 24px; height: 24px; }
-.mail { background: var(--coral); }
+.mail { background: #2f7fd0; }
 .insta { background: radial-gradient(circle at 30% 110%, #fdc468 0%, #f56040 35%, #c13584 65%, #5b51d8 100%); }
 .line { background: #06c755; }
-.pulse { position: absolute; left: 0; bottom: 10px; width: 100%; height: 90px; opacity: .6; }
 
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
@@ -98,9 +98,9 @@ h3 { font-size: 20px; margin: 32px 0 12px; }
 .timeline li::before {
   content: ""; position: absolute; left: -31px; top: 5px;
   width: 16px; height: 16px; border-radius: 50%;
-  background: var(--bg); border: 3px solid var(--coral);
+  background: var(--bg); border: 3px solid var(--accent);
 }
-.date { display: block; font-size: 14px; font-weight: 600; color: var(--coral); }
+.date { display: block; font-size: 14px; font-weight: 600; color: var(--accent); }
 .timeline b { display: block; font-size: 17px; }
 .small { color: var(--muted); font-size: 15px; margin: 2px 0 0; }
 
@@ -118,13 +118,13 @@ h3 { font-size: 20px; margin: 32px 0 12px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; }
 .grid .card p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
 .grid .card b { display: block; font-size: 17px; line-height: 1.35; }
-.badge { width: 36px; height: 36px; color: var(--coral); margin-bottom: 8px; }
-.big { font: 600 40px/1 "Source Serif 4", Georgia, serif; color: var(--coral); margin-bottom: 6px; }
+.badge { width: 36px; height: 36px; color: var(--accent); margin-bottom: 8px; }
+.big { font: 600 40px/1 "Source Serif 4", Georgia, serif; color: var(--accent); margin-bottom: 6px; }
 
 /* ---------- Contact ---------- */
-.contact { background: var(--teal); color: #fff; }
+.contact { background: var(--deep); color: #fff; }
 .contact h2 { color: #fff; }
-.contact p { color: #cfe3e8; max-width: 60ch; margin: 0; }
+.contact p { color: #c9d6e6; max-width: 60ch; margin: 0; }
 .contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; margin-top: 24px; }
 .contact-list a {
   display: flex; align-items: center; gap: 14px; padding: 14px 16px;
@@ -132,7 +132,7 @@ h3 { font-size: 20px; margin: 32px 0 12px; }
   color: #fff; text-decoration: none; overflow-wrap: anywhere;
 }
 .contact-list a:hover { background: rgba(255,255,255,.14); }
-.contact-list span { display: block; font-size: 13px; color: #a9c9d2; }
+.contact-list span { display: block; font-size: 13px; color: #9fb3c8; }
 
 footer { padding: 24px max(5vw, 18px); color: var(--muted); font-size: 14px; text-align: center; }
 
@@ -165,5 +165,48 @@ footer { padding: 24px max(5vw, 18px); color: var(--muted); font-size: 14px; tex
 .rmap { background: #2b7a4b; }
 .jglobal { background: #1d4f91; }
 .orcid { background: #a6ce39; }
-.miu { background: var(--teal-2); border: 1px solid rgba(255,255,255,.3); }
+.miu { background: var(--deep-2); border: 1px solid rgba(255,255,255,.3); }
 @media (max-width: 760px) { .profiles { justify-content: center; } }
+
+/* ---------- Animations ---------- */
+/* Moving network behind the top band */
+#net { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero::after {             /* soft shade so the text stays easy to read */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 25% 50%, rgba(15,27,45,.75), rgba(15,27,45,.15) 70%);
+}
+.hero .wrap { z-index: 2; }
+
+/* Turning ring around the photo */
+.ring { position: relative; padding: 7px; border-radius: 50%; flex: none; }
+.ring::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, #6cb4f0, rgba(108,180,240,0) 40%, #ffffff 60%, rgba(255,255,255,0) 80%, #6cb4f0);
+  animation: spin 9s linear infinite;
+}
+.ring .photo { border: 4px solid var(--deep); }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* Name and buttons slide in when the page opens */
+.rise { opacity: 0; transform: translateY(18px); animation: rise .8s ease-out forwards; }
+.rise.d1 { animation-delay: .1s; } .rise.d2 { animation-delay: .25s; } .rise.d3 { animation-delay: .4s; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* Sections fade up as you scroll to them */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* Hover effects */
+.card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.grid .card:hover, .about .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15,27,45,.12); border-color: var(--accent); }
+.profiles a:hover { transform: translateY(-2px); background: rgba(255,255,255,.16); border-color: var(--glow); }
+.profiles a { transition: transform .2s, background .2s, border-color .2s; }
+.contact-list a { transition: transform .2s, background .2s; }
+.contact-list a:hover { transform: translateY(-2px); }
+.menu a.active { color: var(--ink); background: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ring::before, .rise { animation: none; }
+  .rise { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}

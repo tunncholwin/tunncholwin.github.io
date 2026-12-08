@@ -28,17 +28,20 @@
 
   <!-- ===== Top band: photo, name, icons ===== -->
   <section class="band hero" id="top">
+    <canvas id="net" aria-hidden="true"></canvas>
     <div class="wrap">
       <!-- Your photo: put a file called photo.jpg next to index.html.
            Until then, your initials "TCL" are shown instead. -->
+      <div class="ring rise">
       <div class="photo">
         TCL
-        <img src="photo.jpeg" alt="Photo of Tunn Cho Lwin" onerror="this.remove()">
+        <img src="photo.jpg" alt="Photo of Tunn Cho Lwin" onerror="this.remove()">
+      </div>
       </div>
       <div>
-        <h1>Tunn Cho Lwin</h1>
-        <p class="role">Lecturer, Statistics and Data Science<br>Miyazaki International University, Japan</p>
-        <div class="profiles">
+        <h1 class="rise d1">Tunn Cho Lwin</h1>
+        <p class="role rise d2">Lecturer, Statistics and Data Science<br>Miyazaki International University, Japan</p>
+        <div class="profiles rise d3">
           <a href="https://scholar.google.com/citations?user=4LbHTqIAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span class="mini scholar"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 1 9l11 6 9-4.9V17h2V9z"/><path fill="currentColor" d="M5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z"/></svg></span>Google Scholar</a>
           <a href="https://researchmap.jp/tunncho_lwin_202304" target="_blank" rel="noopener"><span class="mini rmap"><svg viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="currentColor">rm</text></svg></span>researchmap</a>
           <a href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202501014087941330" target="_blank" rel="noopener"><span class="mini jglobal"><svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="currentColor">J</text></svg></span>J-GLOBAL</a>
@@ -46,16 +49,11 @@
         </div>
       </div>
     </div>
-    <!-- Heartbeat line (decoration) -->
-    <svg class="pulse" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
-      <defs><path id="beat" d="M0 60 H60 q10 -12 20 0 H110 l6 8 l10 -55 l10 65 l6 -18 H170 q14 -16 28 0 H240" fill="none" stroke="#e8603c" stroke-width="2.5" stroke-linejoin="round"/></defs>
-      <use href="#beat" x="0"/><use href="#beat" x="240"/><use href="#beat" x="480"/><use href="#beat" x="720"/><use href="#beat" x="960"/>
-    </svg>
   </section>
 
   <!-- ===== About me + research ===== -->
   <section class="band" id="about">
-    <div class="wrap about">
+    <div class="wrap reveal about">
       <div>
         <h2>About me</h2>
         <p>I am a Lecturer in Statistics and Data Science at Miyazaki International University in Japan. My research brings together artificial intelligence, digital twin technology and mathematical modeling to solve real problems in healthcare and livestock systems.</p>
@@ -79,7 +77,7 @@
 
   <!-- ===== Education and work ===== -->
   <section class="band soft" id="experience">
-    <div class="wrap">
+    <div class="wrap reveal">
       <div class="cols">
         <div>
           <h2>Education</h2>
@@ -112,7 +110,7 @@
 
   <!-- ===== Publications ===== -->
   <section class="band" id="publications">
-    <div class="wrap">
+    <div class="wrap reveal">
       <h2>Publications</h2>
 
       <h3>Refereed journal papers</h3>
@@ -164,7 +162,7 @@
 
   <!-- ===== Awards and scholarships ===== -->
   <section class="band soft" id="awards">
-    <div class="wrap">
+    <div class="wrap reveal">
       <h2>Awards and scholarships</h2>
       <div class="grid">
         <div class="card">
@@ -194,7 +192,7 @@
 
   <!-- ===== Activities and languages ===== -->
   <section class="band" id="activities">
-    <div class="wrap">
+    <div class="wrap reveal">
       <h2>Activities</h2>
       <div class="grid">
         <div class="card"><span class="date">Feb 2025</span><b>JST Sakura Science Program for Malaysia and Kenya</b><p>Demonstrated our developed system and led research discussions between Japanese students and program participants.</p></div>
@@ -213,7 +211,7 @@
 
   <!-- ===== Contact ===== -->
   <section class="band contact" id="contact">
-    <div class="wrap">
+    <div class="wrap reveal">
       <h2>Contact</h2>
       <p>I welcome messages about research collaboration, teaching and student questions.</p>
       <div class="contact-list">
@@ -258,5 +256,83 @@
 
   <footer>© 2026 Tunn Cho Lwin · Last updated December 2026</footer>
 
+  <!-- ===== Animations (small script, no extra files needed) ===== -->
+  <script>
+  {
+    document.documentElement.classList.add('js');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Sections fade up when they come into view
+    const seen = new IntersectionObserver(list => {
+      list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
+
+    // 2. Highlight the menu link of the section you are reading
+    const links = document.querySelectorAll('.menu a');
+    const spy = new IntersectionObserver(list => {
+      list.forEach(e => {
+        if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+
+    // 3. Moving network of points behind your name
+    const c = document.getElementById('net');
+    const ctx = c.getContext('2d');
+    let W = 0, H = 0, pts = [], mouse = null;
+    function size() {
+      const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      W = r.width; H = r.height;
+      c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      const n = Math.round(Math.min(90, W * H / 9000));
+      pts = Array.from({ length: n }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+        r: 1.2 + Math.random() * 1.8
+      }));
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      const near = 130;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy);
+          if (d < near) {
+            ctx.strokeStyle = 'rgba(108,180,240,' + (0.35 * (1 - d / near)) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+        if (mouse) {
+          const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (d < 170) {
+            ctx.strokeStyle = 'rgba(255,255,255,' + (0.4 * (1 - d / 170)) + ')';
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = 'rgba(190,220,250,0.85)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    function step() {
+      pts.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+      });
+      draw();
+      requestAnimationFrame(step);
+    }
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+    hero.addEventListener('mouseleave', () => { mouse = null; });
+    const ro = new ResizeObserver(() => { size(); if (still) draw(); });
+    ro.observe(c);
+    size();
+    if (still) draw(); else requestAnimationFrame(step);
+  }
+  </script>
 </body>
 </html>
