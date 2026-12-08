@@ -165,6 +165,7 @@ footer { padding: 24px max(5vw, 18px); color: var(--muted); font-size: 14px; tex
 .rmap { background: #2b7a4b; }
 .jglobal { background: #1d4f91; }
 .orcid { background: #a6ce39; }
+.scopus { background: #e9711c; }
 .miu { background: var(--deep-2); border: 1px solid rgba(255,255,255,.3); }
 @media (max-width: 760px) { .profiles { justify-content: center; } }
 
